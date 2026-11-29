@@ -14,6 +14,24 @@ UNC_REGEX = re.compile(r"^([^?]+)\?(.*)$")
 Number = mpfr
 @dataclass(frozen = True)
 class Interval:
+    """
+    Represent a closed IEEE 1788.1-compliant interval with outward rounding.
+
+    Parameters
+    ----------
+    lo : Number or str, optional
+        Lower bound of the interval or an interval string representation.
+        Defaults to negative infinity.
+    hi : Number or str, optional
+        Upper bound of the interval. Defaults to positive infinity.
+
+    Attributes
+    ----------
+    lo : Number
+        Directed downward-rounded lower bound.
+    hi : Number
+        Directed upward-rounded upper bound.
+    """
     lo: Number = Number('-inf')
     hi: Number = Number('inf')
 
