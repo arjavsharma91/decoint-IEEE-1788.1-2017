@@ -278,6 +278,14 @@ class Interval:
     
     @property
     def is_empty(self):
+        """
+        Check whether the interval is empty.
+
+        Returns
+        -------
+        bool
+            True if the lower bound exceeds the upper bound, False otherwise.
+        """
         return self.lo > self.hi
     
     @property
