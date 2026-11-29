@@ -879,6 +879,19 @@ class Interval:
             return self.hi - other.hi
 
     def strictly_precedes(self, other):
+        """
+        Check whether this interval lies strictly below another interval.
+
+        Parameters
+        ----------
+        other : Interval or object
+            Interval or coercible value to compare against.
+
+        Returns
+        -------
+        bool
+            True if self.hi < other.lo (or either is empty), False otherwise.
+        """
         other = self._coerce(other)
         if self.is_empty or other.is_empty:
             return True
