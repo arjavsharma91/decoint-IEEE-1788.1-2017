@@ -742,10 +742,26 @@ class Interval:
     
     @property
     def is_nonnegative(self):
+        """
+        Check whether all values in the interval are greater than or equal to zero.
+
+        Returns
+        -------
+        bool
+            True if non-empty and lower bound is at least zero, False otherwise.
+        """
         return not self.is_empty and self.lo >= 0
 
     @property
     def is_nonpositive(self):
+        """
+        Check whether all values in the interval are less than or equal to zero.
+
+        Returns
+        -------
+        bool
+            True if non-empty and upper bound is at most zero, False otherwise.
+        """
         return not self.is_empty and self.hi <= 0
 
     @property
