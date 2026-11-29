@@ -264,6 +264,14 @@ class Interval:
     
     @property
     def is_common(self):
+        """
+        Check whether the interval is non-empty and bounded.
+
+        Returns
+        -------
+        bool
+            True if the interval is bounded, non-empty, and non-NaN, False otherwise.
+        """
         if not is_nan(self.lo) and self.is_bounded and not self.is_empty:
             return True
         return False
