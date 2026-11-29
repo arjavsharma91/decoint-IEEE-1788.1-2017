@@ -194,8 +194,6 @@ class Interval:
         if '.' in center_str and not check_str.startswith('0x'):
             dec_digits = len(center_str.split('.')[1])
 
-        # DIRECTION FIX 1: Detect 'u' and 'd' flags, then strip them so 
-        # "5ue-5" becomes "5e-5" for clean exponent splitting.
         is_upper_only = 'u' in unc_str_lower
         is_lower_only = 'd' in unc_str_lower
         if is_upper_only:
@@ -207,8 +205,6 @@ class Interval:
 
         # --- UPPER BOUND (hi) ---
         if is_lower_only:
-            # DIRECTION FIX 2: If 'd' was present, upper bound is locked to the center value 
-            # scaled by the exponent (e.g., 2.5 * 10^-5). No tolerance is added.
             with context(get_context(), round = RoundUp):
                 hi = Number(center_str)
                 if 'e' in unc_str_lower:
@@ -216,7 +212,6 @@ class Interval:
                     scale_factor = Number(10) ** int(exp_part)
                     hi = hi * scale_factor
         else:
-            # Standard upper bound (adds tolerance + center scaled by exponent)
             with context(get_context(), round = RoundUp):
                 mid_hi = Number(center_str)
                 if not unc_str_lower:
@@ -233,10 +228,7 @@ class Interval:
 
                 hi = mid_hi + tol_hi
 
-        # --- LOWER BOUND (lo) ---
         if is_upper_only:
-            # DIRECTION FIX 3: If 'u' was present, lower bound is locked to the center value 
-            # scaled by the exponent (e.g., 2.5 * 10^-5). No tolerance is subtracted.
             with context(get_context(), round = RoundDown):
                 mid_lo = Number(center_str)
                 if 'e' in unc_str_lower:
@@ -245,7 +237,6 @@ class Interval:
                     mid_lo = mid_lo * scale_factor
                 lo = mid_lo
         else:
-            # Standard lower bound (subtracts tolerance)
             with context(get_context(), round = RoundUp):
                 if not unc_str_lower:
                     tol_lo = Number('0.5') * (Number(10) ** (-dec_digits))
