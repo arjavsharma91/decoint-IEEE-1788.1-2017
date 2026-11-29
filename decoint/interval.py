@@ -766,6 +766,14 @@ class Interval:
 
     @property
     def contains_zero(self):
+        """
+        Check whether zero lies within the interval.
+
+        Returns
+        -------
+        bool
+            True if 0 is contained in the interval, False otherwise.
+        """
         return self.contains(0)
 
     def __eq__(self, other):
