@@ -418,6 +418,19 @@ class Interval:
         return min(abs(self.lo), abs(self.hi))
     
     def contains(self, x):
+        """
+        Check whether a real value lies within the closed interval.
+
+        Parameters
+        ----------
+        x : Number, float, or int
+            Value to test for membership.
+
+        Returns
+        -------
+        bool
+            True if x is finite and within [lo, hi], False otherwise.
+        """
         try:
             x = Number(x)
         except Exception:
