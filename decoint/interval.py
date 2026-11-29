@@ -837,6 +837,19 @@ class Interval:
         return (Interval(self.lo, m), Interval(m, self.hi))
 
     def inf_sub(self, other):
+        """
+        Subtract lower bounds with downward directed rounding.
+
+        Parameters
+        ----------
+        other : Interval or object
+            Interval or coercible value whose lower bound is subtracted.
+
+        Returns
+        -------
+        Number
+            Downward-rounded difference ``self.lo - other.lo``, or NaN if empty.
+        """
         other = self._coerce(other)
         if self.is_empty or other.is_empty:
             return Number('nan')
@@ -845,6 +858,19 @@ class Interval:
             return self.lo - other.lo
 
     def sup_sub(self, other):
+        """
+        Subtract upper bounds with upward directed rounding.
+
+        Parameters
+        ----------
+        other : Interval or object
+            Interval or coercible value whose upper bound is subtracted.
+
+        Returns
+        -------
+        Number
+            Upward-rounded difference ``self.hi - other.hi``, or NaN if empty.
+        """
         other = self._coerce(other)
         if self.is_empty or other.is_empty:
             return Number('nan')
