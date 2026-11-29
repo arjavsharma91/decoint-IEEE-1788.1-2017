@@ -522,6 +522,19 @@ class Interval:
         return Interval(max(self.lo, other.lo), min(self.hi, other.hi))
     
     def hull(self, other):
+        """
+        Compute the interval hull (smallest enclosing interval) of two intervals.
+
+        Parameters
+        ----------
+        other : Interval
+            Second interval operand.
+
+        Returns
+        -------
+        Interval
+            Smallest interval containing both operands.
+        """
         if not isinstance(other, Interval):
             return Interval(Number('nan'), Number('nan'))
         if self.is_empty:
