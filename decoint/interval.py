@@ -906,8 +906,24 @@ class Interval:
     
     @property
     def inf(self):
+        """
+        Return the infimum (lower bound) of the interval.
+
+        Returns
+        -------
+        Number
+            Lower bound ``self.lo``.
+        """
         return self.lo
     
     @property
     def sup(self):
+        """
+        Return the supremum (upper bound) of the interval.
+
+        Returns
+        -------
+        Number
+            Upper bound ``self.hi``.
+        """
         return self.hi
