@@ -344,6 +344,14 @@ class Interval:
     
     @property
     def radius(self):
+        """
+        Compute the radius of a bounded interval with upward rounding.
+
+        Returns
+        -------
+        Number
+            Maximum distance from the midpoint to either endpoint, or NaN/inf.
+        """
         if self.is_empty:
             return Number('nan')
         if not self.is_bounded:
@@ -357,6 +365,14 @@ class Interval:
 
     @property
     def midpoint(self):
+        """
+        Compute the midpoint of the interval.
+
+        Returns
+        -------
+        Number
+            Midpoint approximation, or NaN if empty.
+        """
         if self.is_empty:
             return Number("nan")
         lo, hi = self.lo, self.hi
