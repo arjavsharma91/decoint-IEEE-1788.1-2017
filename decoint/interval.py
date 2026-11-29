@@ -798,6 +798,19 @@ class Interval:
         return self.lo >= other.lo and self.hi >= other.hi
 
     def strictly_less_than(self, other):
+        """
+        Check whether both bounds of this interval are strictly less than another.
+
+        Parameters
+        ----------
+        other : Interval or object
+            Interval or coercible value to compare against.
+
+        Returns
+        -------
+        bool
+            True if self.lo < other.lo and self.hi < other.hi, False otherwise.
+        """
         other = self._coerce(other)
         if self.is_empty and other.is_empty:
             return True
