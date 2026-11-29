@@ -576,6 +576,19 @@ class Interval:
         return not self.overlaps(other)
 
     def interior_contains(self, x):
+        """
+        Check whether a value lies strictly inside the interval interior.
+
+        Parameters
+        ----------
+        x : Number, float, or int
+            Value to test for strict interior membership.
+
+        Returns
+        -------
+        bool
+            True if lo < x < hi, False otherwise.
+        """
         try:
             x = Number(x)
         except:
@@ -585,6 +598,19 @@ class Interval:
         return self.lo < x < self.hi
 
     def interior(self, other):
+        """
+        Check whether this interval lies strictly inside the interior of another.
+
+        Parameters
+        ----------
+        other : Interval
+            Outer interval.
+
+        Returns
+        -------
+        bool
+            True if self is strictly inside other's bounds, False otherwise.
+        """
         if not isinstance(other, Interval):
             return False
         if self.is_empty:
