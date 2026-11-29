@@ -442,6 +442,19 @@ class Interval:
         return self.lo <= x <= self.hi
 
     def subset(self, other):
+        """
+        Check whether this interval is a subset of another interval.
+
+        Parameters
+        ----------
+        other : Interval
+            Candidate superset interval.
+
+        Returns
+        -------
+        bool
+            True if self is contained in other, False otherwise.
+        """
         if not isinstance(other, Interval):
             return False
         if self.is_empty:
@@ -451,6 +464,19 @@ class Interval:
         return other.lo <= self.lo and other.hi >= self.hi
     
     def proper_subset(self, other):
+        """
+        Check whether this interval is a proper subset of another interval.
+
+        Parameters
+        ----------
+        other : Interval
+            Candidate strict superset interval.
+
+        Returns
+        -------
+        bool
+            True if self is a subset of other and not equal to it, False otherwise.
+        """
         if not isinstance(other, Interval):
             return False
         return self.subset(other) and self != other
