@@ -389,11 +389,27 @@ class Interval:
 
     @property
     def magnitude(self):
+        """
+        Compute the magnitude (maximum absolute value) of the interval.
+
+        Returns
+        -------
+        Number
+            Maximum absolute endpoint value, or NaN if empty.
+        """
         if self.is_empty:
             return Number("nan")
         return max(abs(self.lo), abs(self.hi))
     @property
     def mignitude(self):
+        """
+        Compute the mignitude (minimum absolute value) of the interval.
+
+        Returns
+        -------
+        Number
+            Minimum absolute value contained in the interval, or NaN if empty.
+        """
         if self.is_empty:
             return Number("nan")
         if self.contains(0):
