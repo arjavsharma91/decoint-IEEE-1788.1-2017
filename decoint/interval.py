@@ -623,12 +623,38 @@ class Interval:
         return other.lo < self.lo and self.hi < other.hi
 
     def precedes(self, other):
+        """
+        Check whether this interval precedes another interval.
+
+        Parameters
+        ----------
+        other : Interval or object
+            Interval or coercible value to compare against.
+
+        Returns
+        -------
+        bool
+            True if self.hi <= other.lo (or either is empty), False otherwise.
+        """
         other = self._coerce(other)
         if self.is_empty or other.is_empty:
             return True
         return self.hi <= other.lo
 
     def meets(self, other):
+        """
+        Check whether two intervals touch at a single boundary point.
+
+        Parameters
+        ----------
+        other : Interval
+            Interval to test for boundary contact.
+
+        Returns
+        -------
+        bool
+            True if self.hi == other.lo or other.hi == self.lo, False otherwise.
+        """
         if not isinstance(other, Interval):
             return False
         if self.is_empty or other.is_empty:
