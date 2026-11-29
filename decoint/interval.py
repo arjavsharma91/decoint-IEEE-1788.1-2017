@@ -821,6 +821,15 @@ class Interval:
         return self.lo < other.lo and self.hi < other.hi
 
     def bisect(self):
+        """
+        Split the interval into two subintervals at its midpoint.
+
+        Returns
+        -------
+        tuple of Interval
+            Pair of intervals ``(left, right)`` meeting at ``self.midpoint``,
+            or ``(Interval.empty(), Interval.empty())`` if empty.
+        """
         if self.is_empty:
             return (Interval.empty(), Interval.empty())
 
