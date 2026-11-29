@@ -290,10 +290,26 @@ class Interval:
     
     @property
     def is_entire(self):
+        """
+        Check whether the interval spans the entire real line (-inf, +inf).
+
+        Returns
+        -------
+        bool
+            True if unbounded in both directions and non-empty, False otherwise.
+        """
         return not self.is_empty and self.lo == Number('-inf') and self.hi == Number('inf')
     
     @property
     def is_bounded(self):
+        """
+        Check whether both interval endpoints are finite.
+
+        Returns
+        -------
+        bool
+            True if non-empty with finite lower and upper bounds, False otherwise.
+        """
         return not self.is_empty and self.lo != Number('-inf') and self.hi != Number('inf')
 
     @property
