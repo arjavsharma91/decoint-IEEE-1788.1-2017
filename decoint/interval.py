@@ -106,6 +106,19 @@ class Interval:
 
     @classmethod
     def from_string(cls, s: str):
+        """
+        Parse an interval from a string representation.
+
+        Parameters
+        ----------
+        s : str
+            Interval string in bracket or uncertainty notation.
+
+        Returns
+        -------
+        Interval
+            Parsed interval with outward-rounded bounds.
+        """
         content = s.strip()
         content_compact = "".join(content.split()).lower()
 
