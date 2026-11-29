@@ -482,6 +482,19 @@ class Interval:
         return self.subset(other) and self != other
     
     def overlaps(self, other):
+        """
+        Check whether this interval shares any points with another interval.
+
+        Parameters
+        ----------
+        other : Interval
+            Interval to test for overlap.
+
+        Returns
+        -------
+        bool
+            True if both intervals are non-empty and intersect, False otherwise.
+        """
         if not isinstance(other, Interval):
             return False
         if self.is_empty or other.is_empty:
@@ -489,6 +502,19 @@ class Interval:
         return max(other.lo, self.lo) <= min(self.hi, other.hi)
 
     def intersection(self, other):
+        """
+        Compute the set intersection of two intervals.
+
+        Parameters
+        ----------
+        other : Interval
+            Interval to intersect with.
+
+        Returns
+        -------
+        Interval
+            Common overlap interval, or empty interval if disjoint.
+        """
         if not isinstance(other, Interval):
             return Interval(Number('nan'), Number('nan'))
         if self.is_empty or other.is_empty:
