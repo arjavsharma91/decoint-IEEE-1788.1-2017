@@ -558,6 +558,19 @@ class Interval:
         return f"[{self.lo}, {self.hi}]"
 
     def disjoint(self, other):
+        """
+        Check whether two intervals have no points in common.
+
+        Parameters
+        ----------
+        other : Interval
+            Interval to test for disjointness.
+
+        Returns
+        -------
+        bool
+            True if the intervals do not overlap, False otherwise.
+        """
         if not isinstance(other, Interval):
             return False
         return not self.overlaps(other)
