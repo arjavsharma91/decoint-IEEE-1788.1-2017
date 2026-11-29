@@ -314,10 +314,26 @@ class Interval:
 
     @property
     def is_singleton(self):
+        """
+        Check whether the interval represents a single point.
+
+        Returns
+        -------
+        bool
+            True if non-empty and lower bound equals upper bound, False otherwise.
+        """
         return not self.is_empty and self.lo == self.hi
     
     @property
     def width(self):
+        """
+        Compute the width of the interval with upward rounding.
+
+        Returns
+        -------
+        Number
+            Interval width, or NaN if empty or inf if unbounded.
+        """
         if self.is_empty:
             return Number('nan')
         if not self.is_bounded:
