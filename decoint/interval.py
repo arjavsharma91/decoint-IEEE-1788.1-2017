@@ -718,10 +718,26 @@ class Interval:
     
     @property
     def is_strictly_positive(self):
+        """
+        Check whether all values in the interval are strictly greater than zero.
+
+        Returns
+        -------
+        bool
+            True if non-empty and lower bound is greater than zero, False otherwise.
+        """
         return not self.is_empty and self.lo > 0
 
     @property
     def is_strictly_negative(self):
+        """
+        Check whether all values in the interval are strictly less than zero.
+
+        Returns
+        -------
+        bool
+            True if non-empty and upper bound is less than zero, False otherwise.
+        """
         return not self.is_empty and self.hi < 0
     
     @property
