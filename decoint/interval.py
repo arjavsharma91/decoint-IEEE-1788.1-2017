@@ -73,9 +73,25 @@ class Interval:
 
     @classmethod
     def empty(cls):
+        """
+        Construct an empty interval.
+
+        Returns
+        -------
+        Interval
+            Empty interval represented with bounds (+inf, -inf).
+        """
         return cls(Number('inf'), Number('-inf'))
     @classmethod
     def entire(cls):
+        """
+        Construct the entire real interval (-inf, +inf).
+
+        Returns
+        -------
+        Interval
+            Unbounded interval spanning all real numbers.
+        """
         return cls(Number('-inf'), Number('inf'))
 
     @classmethod
