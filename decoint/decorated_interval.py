@@ -240,12 +240,28 @@ class DecoratedInterval:
 
   @property
   def width(self):
+    """
+    Compute the width of the underlying interval with upward rounding.
+
+    Returns
+    -------
+    Number
+        Interval width, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.width
 
   @property
   def is_singleton(self):
+    """
+    Check whether the decorated interval is a non-NaI single point.
+
+    Returns
+    -------
+    bool
+        True if non-NaI and lower bound equals upper bound, False otherwise.
+    """
     if self.is_nai:
       return False
     return self.interval.lo == self.interval.hi
