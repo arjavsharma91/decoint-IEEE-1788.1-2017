@@ -596,6 +596,20 @@ class DecoratedInterval:
     return self.interval > other.interval
 
   def strictly_less_than(self, other):
+    """
+    Check whether both bounds of this decorated interval are strictly less than another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Decorated interval or coercible value to compare against.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and both bounds are strictly less than other's,
+        False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
