@@ -434,13 +434,40 @@ class DecoratedInterval:
     if self.is_nai or other.is_nai:
       return False
     return self.interval.precedes(other.interval)
+  
   def meets(self, other):
+    """
+    Check whether this decorated interval meets another at a boundary point.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Interval or coercible value to test for boundary contact.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and the underlying intervals meet, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
     return self.interval.meets(other.interval)
 
   def sup_sub(self, other):
+    """
+    Subtract upper bounds of the underlying intervals with upward rounding.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Interval or coercible value whose upper bound is subtracted.
+
+    Returns
+    -------
+    Number or bool
+        Upward-rounded upper-bound difference, or False if either operand is NaI.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
