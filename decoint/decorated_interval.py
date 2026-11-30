@@ -474,12 +474,38 @@ class DecoratedInterval:
     return self.interval.sup_sub(other.interval)
 
   def interior(self, other):
+    """
+    Check whether this decorated interval lies strictly inside another's interior.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Outer interval or coercible value.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and self lies in other's interior, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
     return self.interval.interior(other.interval)
 
   def inf_sub(self, other):
+    """
+    Subtract lower bounds of the underlying intervals with downward rounding.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Interval or coercible value whose lower bound is subtracted.
+
+    Returns
+    -------
+    Number or bool
+        Downward-rounded lower-bound difference, or False if either operand is NaI.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
