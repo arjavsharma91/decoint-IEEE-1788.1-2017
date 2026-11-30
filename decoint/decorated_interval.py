@@ -639,12 +639,28 @@ class DecoratedInterval:
   
   @property
   def inf(self):
+    """
+    Return the infimum (lower bound) of the underlying interval.
+
+    Returns
+    -------
+    Number
+        Lower bound of the interval, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.lo
 
   @property
   def sup(self):
+    """
+    Return the supremum (upper bound) of the underlying interval.
+
+    Returns
+    -------
+    Number
+        Upper bound of the interval, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.hi
