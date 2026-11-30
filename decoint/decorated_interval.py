@@ -360,12 +360,38 @@ class DecoratedInterval:
     return self.interval.subset(other.interval)
 
   def proper_subset(self, other):
+    """
+    Check whether this decorated interval is a proper subset of another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Candidate strict superset interval or coercible value.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and self is a proper subset of other, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
     return self.interval.proper_subset(other.interval)
 
   def overlaps(self, other):
+    """
+    Check whether this decorated interval overlaps another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Interval or coercible value to test for overlap.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and the underlying intervals overlap, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
