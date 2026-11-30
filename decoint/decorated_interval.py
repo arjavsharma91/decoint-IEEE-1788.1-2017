@@ -268,12 +268,28 @@ class DecoratedInterval:
 
   @property
   def radius(self):
+    """
+    Compute the radius of the underlying interval with upward rounding.
+
+    Returns
+    -------
+    Number
+        Interval radius, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.radius
 
   @property
   def midpoint(self):
+    """
+    Compute the midpoint of the underlying interval.
+
+    Returns
+    -------
+    Number
+        Interval midpoint approximation, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.midpoint
