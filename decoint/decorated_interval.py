@@ -398,17 +398,42 @@ class DecoratedInterval:
     return self.interval.overlaps(other.interval)
 
   def disjoint(self, other):
+    """
+    Check whether this decorated interval is disjoint from another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Interval or coercible value to test for disjointness.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and the underlying intervals are disjoint, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
     return self.interval.disjoint(other.interval)
 
   def precedes(self, other):
+    """
+    Check whether this decorated interval precedes another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Interval or coercible value to compare against.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and self precedes other, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
     return self.interval.precedes(other.interval)
-
   def meets(self, other):
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
