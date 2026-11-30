@@ -323,11 +323,37 @@ class DecoratedInterval:
     return self.interval.mignitude
 
   def contains(self, x):
+    """
+    Check whether a real value lies within the decorated interval.
+
+    Parameters
+    ----------
+    x : Number, float, or int
+        Value to test for membership.
+
+    Returns
+    -------
+    bool
+        True if non-NaI and x lies within the underlying interval, False otherwise.
+    """
     if self.is_nai:
       return False
     return self.interval.contains(x)
 
   def subset(self, other):
+    """
+    Check whether this decorated interval is a subset of another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Candidate superset interval or coercible value.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and self is a subset of other, False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
