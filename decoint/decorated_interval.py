@@ -214,10 +214,26 @@ class DecoratedInterval:
 
   @property
   def is_entire(self):
+    """
+    Check whether the underlying bare interval spans all real numbers.
+
+    Returns
+    -------
+    bool
+        True if the underlying interval is entire, False otherwise.
+    """
     return self.interval.is_entire
 
   @property
   def is_common(self):
+    """
+    Check whether the decorated interval is non-NaI, non-empty, and bounded.
+
+    Returns
+    -------
+    bool
+        True if non-NaI and the underlying interval is common, False otherwise.
+    """
     if self.is_nai:
       return False
     return self.interval.is_common
