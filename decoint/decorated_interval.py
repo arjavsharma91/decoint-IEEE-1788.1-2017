@@ -602,6 +602,20 @@ class DecoratedInterval:
     return self.interval.strictly_less_than(other.interval)
 
   def intersection(self, other):
+    """
+    Compute the set intersection of two decorated intervals.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Decorated interval or coercible value to intersect with.
+
+    Returns
+    -------
+    DecoratedInterval
+        Intersection interval with combined decoration (at most ``TRV``),
+        or a NaI if either operand is NaI.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return DecoratedInterval.new_nai()
