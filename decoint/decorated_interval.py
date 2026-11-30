@@ -146,6 +146,20 @@ class DecoratedInterval:
 
   @classmethod
   def from_string(cls, s: str):
+    """
+    Parse a decorated interval from a string representation.
+
+    Parameters
+    ----------
+    s : str
+        String representation of an interval, optionally suffixed with a
+        decoration (e.g., ``"[1, 2]_com"`` or ``"[nai]"``).
+
+    Returns
+    -------
+    DecoratedInterval
+        Parsed decorated interval, or a NaI if parsing fails.
+    """
     s_s = s.strip()
 
     if s_s in ("[nan]", "[nai]", "nai", "[nai]_ill", "[nan, nan]_ill"):
