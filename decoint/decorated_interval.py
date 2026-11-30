@@ -190,10 +190,26 @@ class DecoratedInterval:
 
   @property
   def is_nai(self):
+    """
+    Check whether this decorated interval is a Not-an-Interval (NaI).
+
+    Returns
+    -------
+    bool
+        True if this instance is a NaI, False otherwise.
+    """
     return self.nai
 
   @property
   def is_empty(self):
+    """
+    Check whether the underlying bare interval is empty.
+
+    Returns
+    -------
+    bool
+        True if the underlying interval is empty, False otherwise.
+    """
     return self.interval.is_empty
 
   @property
