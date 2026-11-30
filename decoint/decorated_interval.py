@@ -109,6 +109,14 @@ class DecoratedInterval:
 
   @classmethod
   def new_nai(cls):
+    """
+    Construct a Not-an-Interval (NaI) with ``ILL`` decoration.
+
+    Returns
+    -------
+    DecoratedInterval
+        NaI decorated interval instance.
+    """
     return cls(Interval(Number('nan'), Number('nan')), Decoration.ILL, nai = True)
 
   @classmethod
