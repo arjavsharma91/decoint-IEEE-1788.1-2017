@@ -85,10 +85,26 @@ class DecoratedInterval:
   
   @classmethod
   def empty(cls):
+    """
+    Construct an empty decorated interval with ``TRV`` decoration.
+
+    Returns
+    -------
+    DecoratedInterval
+        Empty decorated interval.
+    """
     return cls(Interval.empty(), Decoration.TRV)
   
   @classmethod
   def entire(cls):
+    """
+    Construct the entire real decorated interval with ``DAC`` decoration.
+
+    Returns
+    -------
+    DecoratedInterval
+        Unbounded decorated interval spanning all real numbers.
+    """
     return cls(Interval.entire(), Decoration.DAC)
 
   @classmethod
