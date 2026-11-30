@@ -296,12 +296,28 @@ class DecoratedInterval:
 
   @property
   def magnitude(self):
+    """
+    Compute the magnitude of the underlying interval.
+
+    Returns
+    -------
+    Number
+        Interval magnitude, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.magnitude
 
   @property
   def mignitude(self):
+    """
+    Compute the mignitude of the underlying interval.
+
+    Returns
+    -------
+    Number
+        Interval mignitude, or NaN if this instance is a NaI.
+    """
     if self.is_nai:
       return Number('nan')
     return self.interval.mignitude
