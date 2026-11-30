@@ -11,6 +11,29 @@ ctx.emax = 1024
 
 @dataclass(frozen=True)
 class DecoratedInterval:
+  """
+  Represent an IEEE 1788.1-compliant interval paired with a decoration and NaI flag.
+
+  Parameters
+  ----------
+  interval : Interval or str, optional
+      Underlying bare interval or decorated interval string representation.
+      Defaults to an empty interval.
+  decoration : Decoration, optional
+      Interval decoration indicating validity and continuity properties.
+      Defaults to ``Decoration.COM``.
+  nai : bool, optional
+      Whether the value represents a Not-an-Interval (NaI). Defaults to False.
+
+  Attributes
+  ----------
+  interval : Interval
+      Underlying bare interval.
+  decoration : Decoration
+      Interval decoration level.
+  nai : bool
+      True if the decorated interval is a NaI, False otherwise.
+  """
   interval: Interval = Interval.empty()
   decoration: Decoration = Decoration.COM
   nai: bool = False
