@@ -611,6 +611,20 @@ class DecoratedInterval:
     return DecoratedInterval(interval, dec)
 
   def hull(self, other):
+    """
+    Compute the interval hull of two decorated intervals.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Second decorated interval or coercible value.
+
+    Returns
+    -------
+    DecoratedInterval
+        Smallest interval enclosing both operands with combined decoration
+        (at most ``TRV``), or a NaI if either operand is NaI.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return DecoratedInterval.new_nai()
