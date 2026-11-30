@@ -627,6 +627,20 @@ class DecoratedInterval:
     return False
 
   def strictly_precedes(self, other):
+    """
+    Check whether this decorated interval lies strictly below another.
+
+    Parameters
+    ----------
+    other : DecoratedInterval or object
+        Decorated interval or coercible value to compare against.
+
+    Returns
+    -------
+    bool
+        True if neither is NaI and this interval strictly precedes other,
+        False otherwise.
+    """
     other = self._coerce(other)
     if self.is_nai or other.is_nai:
       return False
