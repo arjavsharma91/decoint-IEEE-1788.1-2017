@@ -545,27 +545,23 @@ class Interval:
     
     @staticmethod
     def _fmt_bound(val):
-        if is_zero(val):
-            return Number(0)
-        return val
+        if is_zero(val) or val == 0:
+            return "0.0"
+        return str(val)
 
     def __repr__(self):
         if self.is_empty:
             return "Interval.empty()"
         if self.is_entire:
             return "Interval.entire()"
-        lo = self._fmt_bound(self.lo)
-        hi = self._fmt_bound(self.hi)
-        return f"Interval({self.lo}, {self.hi})"
+        return f"Interval({self._fmt_bound(self.lo)}, {self._fmt_bound(self.hi)})"
 
     def __str__(self):
         if self.is_empty:
             return "[empty]"
         if self.is_entire:
             return "[entire]"
-        lo = self._fmt_bound(self.lo)
-        hi = self._fmt_bound(self.hi)
-        return f"[{self.lo}, {self.hi}]"
+        return f"[{self._fmt_bound(self.lo)}, {self._fmt_bound(self.hi)}]"
 
     def disjoint(self, other):
         """
