@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from gmpy2 import mpfr, RoundUp, RoundDown, context, get_context, is_nan, is_infinite, next_below
+from gmpy2 import mpfr, RoundUp, RoundDown, context, get_context, is_nan, is_infinite, next_below, is_zero
 import re
 from typing import Tuple
 
@@ -542,7 +542,8 @@ class Interval:
         if other.is_empty:
             return self
         return Interval(min(self.lo, other.lo), max(self.hi, other.hi))
-
+    
+    @staticmethod
     def _fmt_bound(val):
         if is_zero(val):
             return Number(0)
