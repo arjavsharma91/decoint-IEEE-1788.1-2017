@@ -543,6 +543,11 @@ class Interval:
             return self
         return Interval(min(self.lo, other.lo), max(self.hi, other.hi))
 
+    def _fmt_bound(val):
+        if is_zero(val):
+            return Number(0)
+        return val
+
     def __repr__(self):
         if self.is_empty:
             return "Interval.empty()"
