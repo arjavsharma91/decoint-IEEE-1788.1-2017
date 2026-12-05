@@ -553,6 +553,8 @@ class Interval:
             return "Interval.empty()"
         if self.is_entire:
             return "Interval.entire()"
+        lo = self._fmt_bound(self.lo)
+        hi = self._fmt_bound(self.hi)
         return f"Interval({self.lo}, {self.hi})"
 
     def __str__(self):
@@ -560,6 +562,8 @@ class Interval:
             return "[empty]"
         if self.is_entire:
             return "[entire]"
+        lo = self._fmt_bound(self.lo)
+        hi = self._fmt_bound(self.hi)
         return f"[{self.lo}, {self.hi}]"
 
     def disjoint(self, other):
