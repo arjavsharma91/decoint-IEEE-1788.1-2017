@@ -40,6 +40,12 @@ class DecoratedInterval:
     
   def __post_init__(self):
 
+    if isinstance(self.interval, (int, float, Number)) and not isinstance(self.decoration, Decoration):
+      lo = self.interval
+      hi = self.decoration
+      resolved_dec = self.nai if isinstance(self.nai, Decoration) else Decoration.COM
+      resolved_nai = False if isinstance(self.nai, Decoration) else bool(self.nai)
+
     if isinstance(self.interval, str):
       try:
         parsed_decoration = DecoratedInterval.from_string(self.interval)
