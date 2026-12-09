@@ -40,7 +40,14 @@ class DecoratedInterval:
     
   def __post_init__(self):
 
-    if isinstance(self.interval, (int, float, Number)) and not isinstance(self.decoration, Decoration):
+    bound_types = (int, float, Number, str)
+    is_endpoint_pair = (
+      isinstance(self.interval, bound_types)
+      and isinstance(self.decoration, bound_types)
+      and not (isinstance(self.interval, str) and ("[" in self.interval or "_" in self.interval))
+    )
+
+    if is_endpoint_pair:
       lo = self.interval
       hi = self.decoration
       resolved_dec = self.nai if isinstance(self.nai, Decoration) else Decoration.COM
