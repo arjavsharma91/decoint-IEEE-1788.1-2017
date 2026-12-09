@@ -49,6 +49,11 @@ class DecoratedInterval:
         object.__setattr__(self, "interval", Interval(lo, hi))
         object.__setattr__(self, "decoration", resolved_dec)
         object.__setattr__(self, "nai", resolved_nai)
+      except Exception:
+        object.__setattr__(self, "interval", Interval(Number('nan'), Number('nan')))
+        object.__setattr__(self, "decoration", Decoration.ILL)
+        object.__setattr__(self, "nai", True)
+        return
 
     if isinstance(self.interval, str):
       try:
