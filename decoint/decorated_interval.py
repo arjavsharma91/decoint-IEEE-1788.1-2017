@@ -45,6 +45,10 @@ class DecoratedInterval:
       hi = self.decoration
       resolved_dec = self.nai if isinstance(self.nai, Decoration) else Decoration.COM
       resolved_nai = False if isinstance(self.nai, Decoration) else bool(self.nai)
+      try:
+        object.__setattr__(self, "interval", Interval(lo, hi))
+        object.__setattr__(self, "decoration", resolved_dec)
+        object.__setattr__(self, "nai", resolved_nai)
 
     if isinstance(self.interval, str):
       try:
