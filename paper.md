@@ -37,7 +37,7 @@ The level of development of interval arithmetic across different programming lan
 
 Current Python libraries often fail to meet modern IEEE standards. The legacy package `pyinterval` [@pyinterval] provides basic interval representations, but is no longer actively maintained, and is not compliant with modern IEEE standards. More recent libraries like `IntvalPy` [@intvalpy] focus on specialized interval linear systems and classical or Kaucher interval arithmetic; however, they do not implement the complete IEEE 1788.1-2017 decoration system. Without decoration propagation these tools cannot monitor mathematical continuity or domain validity across function evaluations, leading to a lack of metadata to ensure safety across calculations. This leaves Python researchers without an option that delivers both hardware enforced containment and error state tracking. `decoint` directly fills this gap, providing a standard aligned tool to meet the modern demands of computational science.
 
-# Software Architecture and Implementation
+# Software Design
 
 The implementation of `decoint` uses a multi-layered object architecture designed to separate low level rounding from core function logic and metadata tracking. The library uses two main classes, the `Interval` class which defines both an infimum and a supremum for the interval, and the `DecoratedInterval` class, which pairs an interval alongside the IEEE 1788 decoration. The library uses standard 64 bit precision.
 
