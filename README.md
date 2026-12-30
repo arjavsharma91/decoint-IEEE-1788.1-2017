@@ -42,7 +42,7 @@ pip install pytest
 ## Quickstart
 
 ```python
-from decoint import Interval
+from decoint import Interval, sin
 
 # Create intervals from floating-point values or text representations
 a = Interval(1.0, 2.0)
