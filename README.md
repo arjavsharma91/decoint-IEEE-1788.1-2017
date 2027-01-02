@@ -14,7 +14,6 @@ Designed for verified numerical computing, validated global optimization, and re
 * **Full IEEE 1788.1-2017 Conformance:** Implements exact standard requirements for interval arithmetic, elementary functions, decorations, classtypes, and set relations.
 * **String Parsing & Text Conversion:** Accurate text-to-interval parsing and string formatting adhering strictly to standard directed rounding rules.
 * **Extensive Test Coverage:** Battle-tested against ~5,000 test cases from ITF1788 covering arithmetic, set operations, mathematical functions, and edge cases.
-* **Pure Python Portability:** Lightweight setup with no heavy external dependencies, installing seamlessly via `pip`.
 
 ---
 
